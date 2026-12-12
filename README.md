@@ -44,6 +44,7 @@ Create a Node.js web app from this repository with these settings:
 
 - Node version: 22
 - Build command: `npm run build`
-- Entry file: `.output/server/index.mjs`
+- Output directory: `.output`
+- Entry file: `server/index.mjs`
 
 Add the variables listed in `.env.example` as environment variables. `SMTP_USER` is the full mailbox address the contact form sends from, and `SMTP_PASS` is its password.
