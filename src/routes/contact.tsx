@@ -7,7 +7,8 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
-import { buildMailto, recipientFor } from "@/lib/contact";
+import { buildMailto, recipientFor, type ContactRequest } from "@/lib/contact";
+import { sendContact } from "@/lib/send-contact.functions";
 import { company, services } from "@/lib/site";
 
 const description =
@@ -32,13 +33,18 @@ const selectClass =
 const inputClass = "h-12 rounded-xl bg-card px-4 text-base md:text-base";
 
 function ContactPage() {
-  const [sentTo, setSentTo] = useState<string | null>(null);
+  const [status, setStatus] = useState<"idle" | "sending" | "sent" | "failed">("idle");
+  const [fallback, setFallback] = useState("");
+  const email = recipientFor("client");
 
-  function onSubmit(event: FormEvent<HTMLFormElement>) {
+  async function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    const data = new FormData(event.currentTarget);
+    const form = event.currentTarget;
+    const data = new FormData(form);
     const field = (name: string) => String(data.get(name) ?? "").trim();
-    window.location.href = buildMailto({
+    // Hidden field that people never see, so only bots fill it in.
+    if (field("_honey")) return;
+    const request: ContactRequest = {
       audience: "client",
       name: field("name"),
       email: field("email"),
@@ -47,8 +53,16 @@ function ContactPage() {
       service: field("service"),
       contactMethod: field("contactMethod"),
       message: field("message"),
-    });
-    setSentTo(recipientFor("client"));
+    };
+    setStatus("sending");
+    try {
+      await sendContact({ data: request });
+      form.reset();
+      setStatus("sent");
+    } catch {
+      setFallback(buildMailto(request));
+      setStatus("failed");
+    }
   }
 
   return (
@@ -113,18 +127,31 @@ function ContactPage() {
             </div>
           </div>
 
-          <Button type="submit" variant="brand" size="pill" className="mt-8 w-full sm:w-auto">
-            Send Request <ArrowRight aria-hidden="true" />
+          <input type="text" name="_honey" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />
+
+          <Button
+            type="submit"
+            variant="brand"
+            size="pill"
+            disabled={status === "sending"}
+            className="mt-8 w-full sm:w-auto"
+          >
+            {status === "sending" ? "Sending..." : "Send Request"} <ArrowRight aria-hidden="true" />
           </Button>
 
-          {sentTo ? (
+          {status === "sent" || status === "failed" ? (
             <p role="status" className="mt-6 rounded-xl bg-secondary p-4 text-sm leading-relaxed text-primary">
-              Your email app should now be open with your message ready to send. If it did not
-              open, write to us at{" "}
-              <a href={`mailto:${sentTo}`} className="font-semibold underline">
-                {sentTo}
-              </a>
-              .
+              {status === "sent" ? (
+                "Thank you. Your request has been sent and our team will reach out."
+              ) : (
+                <>
+                  We could not send your request. Please{" "}
+                  <a href={fallback} className="font-semibold underline">
+                    email it to {email}
+                  </a>{" "}
+                  or call {company.phoneDisplay}.
+                </>
+              )}
             </p>
           ) : null}
         </form>

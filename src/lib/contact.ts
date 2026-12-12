@@ -18,20 +18,29 @@ export function recipientFor(audience: Audience): string {
   return audience === "vendor" ? company.vendorEmail : company.clientEmail;
 }
 
-export function buildMailto(req: ContactRequest): string {
+function compose(req: ContactRequest) {
   const subject =
     req.audience === "vendor"
       ? `Vendor inquiry from ${req.name}`
       : `Quote request from ${req.name}${req.service ? `: ${req.service}` : ""}`;
-  const lines = [
-    `Name: ${req.name}`,
-    `Email: ${req.email}`,
-    `Phone: ${req.phone}`,
-    `${req.audience === "vendor" ? "Service area" : "Property location"}: ${req.location}`,
-    `${req.audience === "vendor" ? "Trade" : "Service needed"}: ${req.service}`,
-    `Preferred contact method: ${req.contactMethod}`,
-    "",
-    req.message,
+  const fields: [string, string][] = [
+    ["Name", req.name],
+    ["Email", req.email],
+    ["Phone", req.phone],
+    [req.audience === "vendor" ? "Service area" : "Property location", req.location],
+    [req.audience === "vendor" ? "Trade" : "Service needed", req.service],
+    ["Preferred contact method", req.contactMethod],
   ];
-  return `mailto:${recipientFor(req.audience)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join("\n"))}`;
+  return { subject, fields };
+}
+
+export function composeEmail(req: ContactRequest): { subject: string; text: string } {
+  const { subject, fields } = compose(req);
+  const lines = [...fields.map(([label, value]) => `${label}: ${value}`), "", req.message];
+  return { subject, text: lines.join("\n") };
+}
+
+export function buildMailto(req: ContactRequest): string {
+  const { subject, text } = composeEmail(req);
+  return `mailto:${recipientFor(req.audience)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(text)}`;
 }

@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import { buildMailto, recipientFor, type ContactRequest } from "@/lib/contact";
+import { contactSchema } from "@/lib/send-contact.functions";
 
 const base: ContactRequest = {
   audience: "client",
@@ -30,5 +31,11 @@ describe("contact form routing", () => {
     const body = new URL(buildMailto(base)).searchParams.get("body");
     expect(body).toContain("Leaking sink & pipe");
     expect(body).toContain("Service needed: Plumbing");
+  });
+
+  it("rejects line breaks in header fields and bad email addresses", () => {
+    expect(contactSchema.safeParse(base).success).toBe(true);
+    expect(contactSchema.safeParse({ ...base, name: "a\r\nBcc: x@y.com" }).success).toBe(false);
+    expect(contactSchema.safeParse({ ...base, email: "nope" }).success).toBe(false);
   });
 });
