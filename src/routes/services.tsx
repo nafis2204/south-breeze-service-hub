@@ -1,10 +1,10 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Check } from "lucide-react";
 
-import electrician from "@/assets/electrician-work.jpg.asset.json";
-import flooring from "@/assets/flooring-work.jpg.asset.json";
-import painter from "@/assets/painter-work.jpg.asset.json";
-import plumber from "@/assets/plumber-work.jpg.asset.json";
+import electrician from "@/assets/electrician-work.jpg";
+import flooring from "@/assets/flooring-work.jpg";
+import painter from "@/assets/painter-work.jpg";
+import plumber from "@/assets/plumber-work.jpg";
 import { CtaBand, Eyebrow, PageHero } from "@/components/site/Sections";
 import { serviceGroups } from "@/lib/site";
 
@@ -26,10 +26,10 @@ export const Route = createFileRoute("/services")({
 });
 
 const images = {
-  electrician: electrician.url,
-  plumber: plumber.url,
-  painter: painter.url,
-  flooring: flooring.url,
+  electrician: electrician,
+  plumber: plumber,
+  painter: painter,
+  flooring: flooring,
 };
 
 function ServicesPage() {

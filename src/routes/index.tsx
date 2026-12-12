@@ -11,14 +11,14 @@ import {
   Zap,
 } from "lucide-react";
 
-import aboutCrew from "@/assets/about-crew.jpg.asset.json";
-import electrician from "@/assets/electrician-work.jpg.asset.json";
-import flooring from "@/assets/flooring-work.jpg.asset.json";
-import heroCrew from "@/assets/hero-crew.jpg.asset.json";
-import hvac from "@/assets/hvac-work.jpg.asset.json";
-import painter from "@/assets/painter-work.jpg.asset.json";
-import plumber from "@/assets/plumber-work.jpg.asset.json";
-import teamPlanning from "@/assets/team-planning.jpg.asset.json";
+import aboutCrew from "@/assets/about-crew.jpg";
+import electrician from "@/assets/electrician-work.jpg";
+import flooring from "@/assets/flooring-work.jpg";
+import heroCrew from "@/assets/hero-crew.jpg";
+import hvac from "@/assets/hvac-work.jpg";
+import painter from "@/assets/painter-work.jpg";
+import plumber from "@/assets/plumber-work.jpg";
+import teamPlanning from "@/assets/team-planning.jpg";
 import { CtaBand, Eyebrow } from "@/components/site/Sections";
 import { WaveEdge, Waves } from "@/components/site/Waves";
 import { Button } from "@/components/ui/button";
@@ -57,11 +57,11 @@ const steps = [
 ];
 
 const gallery = [
-  { src: electrician.url, alt: "Electrician working on a panel" },
-  { src: painter.url, alt: "Painter rolling an interior wall" },
-  { src: plumber.url, alt: "Plumber repairing pipes under a sink" },
-  { src: flooring.url, alt: "Flooring being installed" },
-  { src: hvac.url, alt: "HVAC technician servicing a unit" },
+  { src: electrician, alt: "Electrician working on a panel" },
+  { src: painter, alt: "Painter rolling an interior wall" },
+  { src: plumber, alt: "Plumber repairing pipes under a sink" },
+  { src: flooring, alt: "Flooring being installed" },
+  { src: hvac, alt: "HVAC technician servicing a unit" },
 ];
 
 function Index() {
@@ -70,7 +70,7 @@ function Index() {
       {/* Hero */}
       <section className="relative isolate overflow-hidden text-primary-foreground">
         <img
-          src={heroCrew.url}
+          src={heroCrew}
           alt=""
           fetchPriority="high"
           width={1920}
@@ -175,7 +175,7 @@ function Index() {
       <section className="mx-auto grid max-w-7xl gap-14 px-5 py-24 sm:px-8 lg:grid-cols-[1fr_1.1fr] lg:items-center">
         <div className="relative">
           <img
-            src={teamPlanning.url}
+            src={teamPlanning}
             alt="Team reviewing a work plan"
             loading="lazy"
             width={800}
@@ -250,7 +250,7 @@ function Index() {
           </Button>
         </div>
         <img
-          src={aboutCrew.url}
+          src={aboutCrew}
           alt="South Breeze team at a property site"
           loading="lazy"
           width={1024}
