@@ -1,8 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { BadgeCheck, MessagesSquare, Timer } from "lucide-react";
 
-import heroCrew from "@/assets/hero-crew.jpg.asset.json";
-import teamPlanning from "@/assets/team-planning.jpg.asset.json";
+import heroCrew from "@/assets/hero-crew.jpg";
+import teamPlanning from "@/assets/team-planning.jpg";
 import { CtaBand, Eyebrow, PageHero } from "@/components/site/Sections";
 
 const description =
@@ -64,7 +64,7 @@ function AboutPage() {
           </p>
         </div>
         <img
-          src={teamPlanning.url}
+          src={teamPlanning}
           alt="South Breeze team reviewing a work plan"
           width={800}
           height={544}
@@ -92,7 +92,7 @@ function AboutPage() {
 
       <section className="px-5 py-24 sm:px-8">
         <img
-          src={heroCrew.url}
+          src={heroCrew}
           alt="Our team at work on a property"
           loading="lazy"
           width={1920}
