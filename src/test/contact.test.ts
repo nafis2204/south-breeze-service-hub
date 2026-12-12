@@ -1,6 +1,6 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 
-import { buildMailto, recipientFor, type ContactRequest } from "@/lib/contact";
+import { buildMailto, recipientFor, sendRequest, type ContactRequest } from "@/lib/contact";
 
 const base: ContactRequest = {
   audience: "client",
@@ -30,5 +30,21 @@ describe("contact form routing", () => {
     const body = new URL(buildMailto(base)).searchParams.get("body");
     expect(body).toContain("Leaking sink & pipe");
     expect(body).toContain("Service needed: Plumbing");
+  });
+
+  it("posts the request to the footer email address", async () => {
+    const fetchMock = vi.fn().mockResolvedValue(new Response('{"success":"true"}'));
+    vi.stubGlobal("fetch", fetchMock);
+    await sendRequest(base);
+    expect(fetchMock.mock.calls[0]?.[0]).toBe(
+      "https://formsubmit.co/ajax/partnership@southbreezeus.com",
+    );
+    vi.unstubAllGlobals();
+  });
+
+  it("reports a rejected submission as a failure", async () => {
+    vi.stubGlobal("fetch", vi.fn().mockResolvedValue(new Response('{"success":"false"}')));
+    await expect(sendRequest(base)).rejects.toThrow();
+    vi.unstubAllGlobals();
   });
 });
