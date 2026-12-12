@@ -2,7 +2,6 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import {
   ArrowRight,
   BadgeCheck,
-  Building2,
   Clock,
   HardHat,
   Headset,
@@ -260,17 +259,14 @@ function Index() {
         />
       </section>
 
-      {/* Clients and vendors */}
+      {/* Client inquiries */}
       <section className="bg-secondary/60">
         <div className="mx-auto max-w-7xl px-5 py-24 sm:px-8">
           <Eyebrow>Work With Us</Eyebrow>
           <h2 className="mt-5 max-w-xl font-display text-4xl leading-tight text-primary sm:text-5xl">
-            Two ways to reach the right team.
+            Tell us what your property needs.
           </h2>
-          <div className="mt-12 grid gap-6 md:grid-cols-2">
-            <article className="rounded-[1.75rem] border border-border bg-card p-8 sm:p-10">
-              <Building2 className="size-8 text-brand" aria-hidden="true" />
-              <h3 className="mt-6 font-display text-3xl text-primary">For clients</h3>
+          <div className="mt-8 max-w-2xl">
               <p className="mt-3 leading-relaxed text-muted-foreground">
                 Homeowners, investors, and property managers: tell us what your property needs and
                 we will get back to you with a quote.
@@ -282,22 +278,6 @@ function Index() {
                 <Mail className="size-4 shrink-0" aria-hidden="true" />
                 {company.clientEmail}
               </a>
-            </article>
-            <article className="rounded-[1.75rem] border border-border bg-card p-8 sm:p-10">
-              <HardHat className="size-8 text-brand" aria-hidden="true" />
-              <h3 className="mt-6 font-display text-3xl text-primary">For vendors</h3>
-              <p className="mt-3 leading-relaxed text-muted-foreground">
-                Contractors and trade professionals who want to work with South Breeze can reach
-                our vendor team directly.
-              </p>
-              <a
-                href={`mailto:${company.vendorEmail}`}
-                className="mt-7 inline-flex max-w-full items-center gap-2 font-semibold break-all text-brand-ink hover:underline"
-              >
-                <Mail className="size-4 shrink-0" aria-hidden="true" />
-                {company.vendorEmail}
-              </a>
-            </article>
           </div>
         </div>
       </section>

@@ -57,15 +57,6 @@ export function SiteFooter() {
               </a>
             </li>
             <li>
-              <a href={`mailto:${company.vendorEmail}`} className="flex items-start gap-3 hover:text-brand-soft">
-                <Mail className="mt-0.5 size-4 shrink-0 text-brand-soft" aria-hidden="true" />
-                <span className="min-w-0 break-words">
-                  <span className="block text-xs text-primary-foreground/60">Vendors</span>
-                  {company.vendorEmail}
-                </span>
-              </a>
-            </li>
-            <li>
               <a href={company.mapsUrl} target="_blank" rel="noreferrer" className="flex items-start gap-3 hover:text-brand-soft">
                 <MapPin className="mt-0.5 size-4 shrink-0 text-brand-soft" aria-hidden="true" />
                 <span>

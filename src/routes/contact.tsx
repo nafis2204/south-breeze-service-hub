@@ -7,9 +7,8 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
-import { buildMailto, recipientFor, type Audience } from "@/lib/contact";
+import { buildMailto, recipientFor } from "@/lib/contact";
 import { company, services } from "@/lib/site";
-import { cn } from "@/lib/utils";
 
 const description =
   "Request a quote or contact South Breeze LLC in Columbus, Ohio. Call (380) 220-6990 or send us a message.";
@@ -33,16 +32,14 @@ const selectClass =
 const inputClass = "h-12 rounded-xl bg-card px-4 text-base md:text-base";
 
 function ContactPage() {
-  const [audience, setAudience] = useState<Audience>("client");
   const [sentTo, setSentTo] = useState<string | null>(null);
-  const isVendor = audience === "vendor";
 
   function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const data = new FormData(event.currentTarget);
     const field = (name: string) => String(data.get(name) ?? "").trim();
     window.location.href = buildMailto({
-      audience,
+      audience: "client",
       name: field("name"),
       email: field("email"),
       phone: field("phone"),
@@ -51,7 +48,7 @@ function ContactPage() {
       contactMethod: field("contactMethod"),
       message: field("message"),
     });
-    setSentTo(recipientFor(audience));
+    setSentTo(recipientFor("client"));
   }
 
   return (
@@ -67,32 +64,7 @@ function ContactPage() {
           onSubmit={onSubmit}
           className="rounded-[2rem] border border-border bg-card p-6 shadow-(--shadow-lift) sm:p-10"
         >
-          <fieldset>
-            <legend className="text-sm font-semibold text-primary">I am a</legend>
-            <div className="mt-3 grid grid-cols-2 gap-2 rounded-full bg-secondary p-1.5">
-              {(["client", "vendor"] as const).map((option) => (
-                <button
-                  key={option}
-                  type="button"
-                  aria-pressed={audience === option}
-                  onClick={() => {
-                    setAudience(option);
-                    setSentTo(null);
-                  }}
-                  className={cn(
-                    "h-11 rounded-full text-sm font-bold transition-colors",
-                    audience === option
-                      ? "bg-primary text-primary-foreground shadow-(--shadow-soft)"
-                      : "text-primary/70 hover:text-primary",
-                  )}
-                >
-                  {option === "client" ? "Client" : "Vendor"}
-                </button>
-              ))}
-            </div>
-          </fieldset>
-
-          <div className="mt-8 grid gap-6 sm:grid-cols-2">
+          <div className="grid gap-6 sm:grid-cols-2">
             <div className="space-y-2">
               <Label htmlFor="name">Full Name</Label>
               <Input id="name" name="name" required maxLength={100} autoComplete="name" className={inputClass} />
@@ -106,11 +78,11 @@ function ContactPage() {
               <Input id="phone" name="phone" type="tel" maxLength={30} autoComplete="tel" className={inputClass} />
             </div>
             <div className="space-y-2">
-              <Label htmlFor="location">{isVendor ? "Service Area" : "Property Location"}</Label>
+              <Label htmlFor="location">Property Location</Label>
               <Input id="location" name="location" maxLength={200} className={inputClass} />
             </div>
             <div className="space-y-2">
-              <Label htmlFor="service">{isVendor ? "Your Trade" : "Service Needed"}</Label>
+              <Label htmlFor="service">Service Needed</Label>
               <select id="service" name="service" defaultValue="" className={selectClass}>
                 <option value="">Select a service</option>
                 {services.map((service) => (
@@ -165,9 +137,6 @@ function ContactPage() {
             </ContactItem>
             <ContactItem icon={Mail} label="Clients" href={`mailto:${company.clientEmail}`}>
               {company.clientEmail}
-            </ContactItem>
-            <ContactItem icon={Mail} label="Vendors" href={`mailto:${company.vendorEmail}`}>
-              {company.vendorEmail}
             </ContactItem>
             <ContactItem icon={MapPin} label="Address" href={company.mapsUrl} external>
               {company.addressLines[0]}
