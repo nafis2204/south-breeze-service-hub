@@ -7,7 +7,8 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
-import { buildMailto, recipientFor, sendRequest, type ContactRequest } from "@/lib/contact";
+import { buildMailto, recipientFor, type ContactRequest } from "@/lib/contact";
+import { sendContact } from "@/lib/send-contact.functions";
 import { company, services } from "@/lib/site";
 
 const description =
@@ -55,7 +56,7 @@ function ContactPage() {
     };
     setStatus("sending");
     try {
-      await sendRequest(request);
+      await sendContact({ data: request });
       form.reset();
       setStatus("sent");
     } catch {

@@ -18,8 +18,8 @@ export default defineConfig(({ command }) => ({
         client: { files: ["**/server/**"], specifiers: ["server-only"] },
       },
     }),
-    // Build-only. Targets Cloudflare unless NITRO_PRESET says otherwise.
-    command === "build" && nitro({ defaultPreset: "cloudflare-module" }),
+    // Build-only. Produces a Node server (for Hostinger).
+    command === "build" && nitro({ preset: "node-server" }),
     viteReact(),
   ],
   css: { transformer: "lightningcss" },
