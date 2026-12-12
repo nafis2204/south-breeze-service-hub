@@ -49,3 +49,12 @@ cd <repository-name>
 npm i
 npm run dev
 ```
+
+## Deploying on Hostinger
+
+Create a Node.js web app from this repository with these settings:
+
+- Node version: 22
+- Build command: `npm run build`
+- Output directory: `.output`
+- Entry file: `server/index.mjs`
